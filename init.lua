@@ -12,4 +12,4 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("vim-options")
-require("lazy").setup("plugins") -- load plugins from the ./plugings folder
+require("lazy").setup("plugins") -- load plugins from the plugings moduleie ./lua/plugins.lua or ./lua/plugins/init.lua or ./lua/plugins/..
