@@ -34,6 +34,7 @@ vim.api.nvim_create_autocmd(
             if vim.fn.search("{{.\\+}}", "nw") ~= 0 then
                 local buf = vim.api.nvim_get_current_buf()
                 vim.api.nvim_buf_set_option(buf, "filetype", "html")
+                vim.api.nvim_buf_set_option(buf, "syntax", "javascript")
             end
         end
     }
