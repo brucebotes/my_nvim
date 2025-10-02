@@ -40,6 +40,7 @@ vim.lsp.config("htmx", {
 })
 vim.lsp.config("tailwindcss", {})
 vim.lsp.config("emmet_language_server", {})
+vim.lsp.config("neocmake", {})
 
 -- Auto activate LSP here
 vim.lsp.enable("clangd")
@@ -55,7 +56,9 @@ vim.lsp.enable("cssls")
 vim.lsp.enable("cssmodules_ls")
 -- vim.lsp.enable("zls")
 vim.lsp.enable("emmet_language_server")
+vim.lsp.enable("neocmake")
 
+--[[ NOT USED YET - BUT IT DOES SHOW HOW TO ADD AUTOCMD's
 -- Here we can setup dynamic behavior for the LSP
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("my.lsp", {}),
@@ -87,3 +90,4 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end,
 })
+--]]
