@@ -10,4 +10,7 @@ return {
 		vim.keymap.set("n", "<C-n>", ":Neotree toggle<CR>", {})
 		vim.keymap.set("n", "<leader>bf", ":Neotree buffers reveal float<CR>", {})
 	end,
+	view = {
+		preserve_window_proportions = true,
+	},
 }

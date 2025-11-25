@@ -41,21 +41,66 @@ return {
 				dapui.close()
 			end
 
-			-- codelldb has a bug!!!!
-			-- use lldb instead
-			dap.adapters.codelldb = {
-				type = "server",
-				port = "${port}",
-				executable = {
-					command = "/Users/brucebotes/bin/codelldb",
-					args = { "--port", 13000 },
-				},
+			dap.adapters.gdb = {
+				type = "executable",
+				command = "gdb",
+				args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
 			}
 
 			dap.adapters.lldb = {
 				type = "executable",
 				command = "codelldb", -- adjust as needed, must be absolute path
 				name = "lldb",
+			}
+
+			dap.configurations.c = {
+				{
+					name = "Launch with lldb",
+					type = "lldb",
+					request = "launch",
+					program = function()
+						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+					end,
+					cwd = "${workspaceFolder}",
+					stopOnEntry = false,
+					args = {},
+				},
+        --[=[ Unfortunately gdb does not work on MacOSX
+				{
+					name = "Launch with gdb",
+					type = "gdb",
+					request = "launch",
+					program = function()
+						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+					end,
+					args = {}, -- provide arguments if needed
+					cwd = "${workspaceFolder}",
+					stopAtBeginningOfMainSubprogram = true,
+				},
+				{
+					name = "Select and attach to process with gdb",
+					type = "gdb",
+					request = "attach",
+					program = function()
+						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+					end,
+					pid = function()
+						local name = vim.fn.input("Executable name (filter): ")
+						return require("dap.utils").pick_process({ filter = name })
+					end,
+					cwd = "${workspaceFolder}",
+				},
+				{
+					name = "Attach to gdbserver :1234",
+					type = "gdb",
+					request = "attach",
+					target = "localhost:1234",
+					program = function()
+						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+					end,
+					cwd = "${workspaceFolder}",
+				},
+        --]=]
 			}
 
 			-- See this link https://github.com/Calder-Ty/dotfiles/blob/master/files/.config/nvim/lua/calderty/plugins/debugger.lua
@@ -121,7 +166,6 @@ return {
 					end,
 				},
 			}
-			--]]
 
 			vim.keymap.set("n", "<Leader>dt", ":DapToggleBreakpoint<CR>")
 			vim.keymap.set("n", "<Leader>dc", ":DapContinue<CR>")
