@@ -7,6 +7,15 @@ return {
 		"MunifTanjim/nui.nvim",
 	},
 	config = function()
+
+    require("neo-tree").setup({
+      filesystem = {
+        hijack_netrw_behavior = "disabled",
+                             -- "open_default",
+                             -- "open_current",
+                             -- "disabled",
+      }
+    })
 		vim.keymap.set("n", "<C-n>", ":Neotree toggle<CR>", {})
 		vim.keymap.set("n", "<leader>bf", ":Neotree buffers reveal float<CR>", {})
 	end,

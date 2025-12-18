@@ -16,6 +16,10 @@ vim.keymap.set("n", "<c-j>", ":wincmd j<CR>")
 vim.keymap.set("n", "<c-h>", ":wincmd h<CR>")
 vim.keymap.set("n", "<c-l>", ":wincmd l<CR>")
 
+-- scroll up and down in quickfix
+vim.keymap.set("n", "<M-j>", "<cmd>cnext<CR>")
+vim.keymap.set("n", "<M-k>", "<cmd>cprev<CR>")
+
 -- fix apple/iso keyboard mappings
 vim.keymap.set("i", "§", "`")
 vim.keymap.set("i", "±", "~")
@@ -47,23 +51,35 @@ end
 
 vim.keymap.set("n", "<leader>lf", custom_format)
 
-vim.api.nvim_create_autocmd('TermOpen', {
-  group = vim.api.nvim_create_augroup('custom-term-open', { clear = true}),
-  callback = function()
-    vim.opt.number = false
-    vim.opt.relativenumber = false
-   end,
+vim.api.nvim_create_autocmd("TermOpen", {
+	group = vim.api.nvim_create_augroup("custom-term-open", { clear = true }),
+	callback = function()
+		vim.opt.number = false
+		vim.opt.relativenumber = false
+	end,
 })
 
 local job_id = 0
-vim.keymap.set("n", "<space>st", function()
-  vim.cmd.vnew()
-  vim.cmd.term()
-  vim.cmd.wincmd("J")
-  vim.api.nvim_win_set_height(0, 5)
-  job_id = vim.bo.channel
+vim.keymap.set("n", "<leader>st", function()
+	vim.cmd.vnew()
+	vim.cmd.term()
+	vim.cmd.wincmd("J")
+	vim.api.nvim_win_set_height(0, 5)
+	job_id = vim.bo.channel
 end)
 
-vim.keymap.set("n", "<space>nob", function()
-  vim.fn.chansend(job_id, { "./nob\r\n" })
+-- when a terminal is opened with <leader>st (see above)
+-- we can quickly luanch the no-build nob application
+-- with <leader>nob from within the editor
+-- and it should run nob in the terminal
+vim.keymap.set("n", "<leader>nob", function()
+	vim.fn.chansend(job_id, { "./nob\r\n" })
 end)
+
+vim.filetype.add({
+	extension = {
+		c3 = "c3",
+		c3i = "c3",
+		c3t = "c3",
+	},
+})

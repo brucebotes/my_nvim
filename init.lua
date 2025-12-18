@@ -57,6 +57,28 @@ vim.lsp.enable("cssmodules_ls")
 -- vim.lsp.enable("zls")
 vim.lsp.enable("emmet_language_server")
 vim.lsp.enable("neocmake")
+vim.lsp.enable("c3_language_server")
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client then
+      return
+    end
+    -- Auto-format ("lint") on save.
+    -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
+    if vim.bo.filetype == "c" or vim.bo.filetype == "lua" then
+      if client:supports_method("textDocument/formatting") then
+        vim.api.nvim_create_autocmd("BufWritePre", {
+          buffer = args.buf,
+          callback = function()
+            vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
+          end,
+        })
+      end
+    end
+  end,
+})
 
 --[[ NOT USED YET - BUT IT DOES SHOW HOW TO ADD AUTOCMD's
 -- Here we can setup dynamic behavior for the LSP
